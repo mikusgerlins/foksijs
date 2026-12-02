@@ -39,7 +39,10 @@ const App = () => (
             }
           >
             <Route path="/" element={<Home />} />
-            <Route path="/kafejnica" element={<CafeLesson />} />
+            <Route
+              path="/kafejnica"
+              element={import.meta.env.MODE === "android" ? <Navigate to="/" replace /> : <CafeLesson />}
+            />
             <Route path="/macibas" element={<LessonMap />} />
             <Route path="/macibas/:unitId" element={<Lesson />} />
             <Route path="/atkartot" element={<Review />} />
